@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Career Assistant</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+
+  <!-- ===== Login overlay ===== -->
+  <div id="login-overlay" class="overlay hidden">
+    <form id="login-form" class="login-card" autocomplete="off">
+      <h1 class="login-title">AI Career Assistant</h1>
+      <p class="login-sub">Đăng nhập để tiếp tục</p>
+      <label class="field"><span>Tài khoản</span><input id="login-user" type="text" required autofocus /></label>
+      <label class="field"><span>Mật khẩu</span><input id="login-pass" type="password" required /></label>
+      <div id="login-error" class="login-error hidden"></div>
+      <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
+    </form>
+  </div>
+
+  <!-- ===== App (chat 1 trang) ===== -->
+  <div id="app" class="chat-app hidden">
+    <header class="chat-header">
+      <div class="brand">
+        <!-- <span class="brand-mark">CA</span> -->
+        <span class="brand-name">Career Assistant</span>
+      </div>
+      <div class="header-actions">
+        <button id="compare-toggle" class="btn btn-ghost btn-sm">So khớp CV ↔ JD</button>
+        <button id="history-toggle" class="btn btn-ghost btn-sm">Lịch sử</button>
+        <span id="who" class="who"></span>
+        <button id="logout-btn" class="btn btn-ghost btn-sm">Đăng xuất</button>
+      </div>
+    </header>
+
+    <!-- 2 cột: chat trái + panel việc làm phải -->
+    <div class="main-cols">
+      <!-- CỘT TRÁI: chat + composer -->
+      <section class="chat-col">
+        <main class="chat-scroll" id="chat-scroll">
+          <div class="chat-inner" id="chat-inner">
+            <div class="welcome" id="welcome">
+              <!-- <div class="welcome-mark">CA</div> -->
+              <h2>Xin chào</h2>
+              <p>Mình là trợ lý nghề nghiệp.</p>
+              <div class="suggestions">
+                <button class="suggest" data-msg="Phân tích CV này giúp tôi">📄 Phân tích CV</button>
+                <button class="suggest" data-msg="Tìm việc data engineer phù hợp">🔎 Tìm việc phù hợp</button>
+                <button class="suggest" data-msg="Phân tích JD này: tuyển Backend Engineer Python, FastAPI, 3 năm kinh nghiệm, Docker, AWS">📋 Phân tích một JD</button>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <div class="composer">
+          <div id="attach-chip" class="attach-chip hidden">
+            <span id="attach-name"></span><button id="attach-clear" title="Bỏ file">✕</button>
+          </div>
+          <form id="chat-form" class="composer-row">
+            <label class="attach-btn" title="Đính kèm CV/JD">
+              📎<input type="file" id="chat-file" accept=".pdf,.docx,.doc,.png,.jpg,.jpeg,.txt" hidden />
+            </label>
+            <textarea id="chat-input" rows="1" placeholder="Nhắn tin cho trợ lý... (Enter để gửi, Shift+Enter xuống dòng)"></textarea>
+            <button type="submit" id="send-btn" class="btn btn-primary">Gửi</button>
+          </form>
+          <!-- <p class="composer-hint">Trợ lý tự hiểu bạn muốn phân tích CV, JD hay tìm việc.</p> -->
+        </div>
+      </section>
+
+      <!-- CỘT PHẢI: panel việc làm -->
+      <aside class="jobs-col">
+        <div class="jobs-head"><h3>Việc làm</h3><span id="jobs-count" class="jobs-count"></span></div>
+        <div class="jobs-scroll" id="jobs-panel">
+          <div class="jobs-empty">Kết quả tìm việc sẽ hiển thị ở đây.<br>
+            <!-- Hãy nhắn "tìm việc..." ở khung chat bên trái. -->
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===== Drawer: So khớp CV ↔ JD ===== -->
+  <div id="compare-drawer" class="drawer hidden">
+    <div class="drawer-panel">
+      <div class="drawer-head"><h3>So khớp CV ↔ JD</h3><button class="drawer-close" data-close="compare">✕</button></div>
+      <div class="drawer-body">
+        <p class="hint">Cần cả 2 tài liệu. Kết quả sẽ hiển thị trong khung chat.</p>
+        <div class="two-col">
+          <div><h4>CV</h4>
+            <input type="file" id="cmp-cv-file" accept=".pdf,.docx,.doc,.png,.jpg,.jpeg,.txt" />
+            <textarea id="cmp-cv-text" rows="5" placeholder="...hoặc dán CV"></textarea>
+          </div>
+          <div><h4>JD</h4>
+            <input type="file" id="cmp-jd-file" accept=".pdf,.docx,.doc,.png,.jpg,.jpeg,.txt" />
+            <textarea id="cmp-jd-text" rows="5" placeholder="...hoặc dán JD"></textarea>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="cmp-submit">So khớp</button>
+      </div>
+    </div>
+    <div class="drawer-backdrop" data-close="compare"></div>
+  </div>
+
+  <!-- ===== Drawer: Lịch sử ===== -->
+  <div id="history-drawer" class="drawer hidden">
+    <div class="drawer-panel">
+      <div class="drawer-head"><h3>Lịch sử phân tích</h3><button class="drawer-close" data-close="history">✕</button></div>
+      <div class="drawer-body" id="history-body"></div>
+    </div>
+    <div class="drawer-backdrop" data-close="history"></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

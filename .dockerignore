@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+storage/vectors/*
+storage/logs/*
+storage/uploads/*
+storage/jobs/*.csv
+storage/*.db
+*.log
+.git/
+.idea/
+.vscode/
+datacrawl.ipynb
+app/tests/

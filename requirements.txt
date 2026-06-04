@@ -1,0 +1,35 @@
+# --- Web framework ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# --- Orchestration (multi-agent graph) ---
+langgraph==1.2.2
+
+# --- HTTP / crawling ---
+requests==2.32.3
+beautifulsoup4==4.12.3
+
+# --- Document parsing ---
+pypdf==5.1.0
+pymupdf==1.25.1
+python-docx==1.1.2
+
+# --- OCR ---
+pytesseract==0.3.13
+Pillow==11.0.0
+
+# --- Embeddings / Vector DB ---
+# ChromaDB da kem san ONNX all-MiniLM-L6-v2 (384d) -> khong can sentence-transformers/torch.
+chromadb==0.5.23
+
+# --- Utils ---
+python-dotenv==1.0.1
+tenacity==9.0.0
+
+# --- Testing ---
+pytest==8.3.4
+pytest-asyncio==0.25.0
+httpx==0.28.1

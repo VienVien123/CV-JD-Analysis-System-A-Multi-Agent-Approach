@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    container_name: career-assistant-api
+    ports:
+      - "8020:8000"
+    env_file:
+      - .env
+    environment:
+      - APP_ENV=production
+      - LOG_LEVEL=INFO
+    volumes:
+      # Giu lai toan bo du lieu (vector/log/upload/jobs + app.db lich su) giua cac lan restart
+      - ./storage:/app/storage
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
